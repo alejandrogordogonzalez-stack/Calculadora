@@ -1,329 +1,401 @@
 <!doctype html>
-<html lang="es-ES">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Bonificaciones de Hipoteca | ¿Merecen la pena? Calculadora y guía</title>
-  <meta name="description" content="Descubre si las bonificaciones de tu hipoteca (hogar, vida y otras) realmente compensan. Calculadora online + guía clara para comparar ahorro en TIN vs coste real de seguros." />
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <meta name="author" content="Alejandro Gordo" />
-  <meta name="keywords" content="bonificaciones hipoteca, bonificacion hipoteca, seguro vida hipoteca, seguro hogar hipoteca, merece la pena bonificar hipoteca, bonificaciones TIN, ahorro hipoteca, comparar bonificaciones, calculadora bonificaciones hipoteca" />
+  <title>Bonificaciones de Hipoteca | Calculadora y comparador (banco vs aseguradora)</title>
+  <meta name="description" content="Calcula si te compensan las bonificaciones de tu hipoteca comparando el ahorro en el tipo de interés vs el coste real de los seguros. Calculadora embebida, enfoque claro y sin humo." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#EEF5FF" />
 
-  <!-- Canonical (CAMBIA esta URL cuando tengas tu dominio) -->
-  <link rel="canonical" href="https://TU-DOMINIO.com/" />
-  <link rel="alternate" hreflang="es-ES" href="https://TU-DOMINIO.com/" />
+  <!-- Canonical (opcional): sustituye por tu URL final de GitHub Pages -->
+  <!-- <link rel="canonical" href="https://TU-USUARIO.github.io/TU-REPO/" /> -->
 
   <!-- Open Graph -->
-  <meta property="og:locale" content="es_ES" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Bonificaciones de Hipoteca" />
+  <meta property="og:description" content="Descubre si las bonificaciones de tu hipoteca te compensan: ahorro en interés vs coste real de seguros." />
+  <meta property="og:url" content="" />
   <meta property="og:site_name" content="Bonificaciones de Hipoteca" />
-  <meta property="og:title" content="Bonificaciones de Hipoteca | ¿Merecen la pena? Calculadora y guía" />
-  <meta property="og:description" content="Calcula si compensa bonificar tu hipoteca: compara el ahorro del TIN con el coste real de los seguros (vida/hogar) y toma la mejor decisión." />
-  <meta property="og:url" content="https://TU-DOMINIO.com/" />
-  <!-- Recomendado: añade una imagen real en tu repo y actualiza esta ruta -->
-  <meta property="og:image" content="https://TU-DOMINIO.com/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <!-- Si más adelante añades una imagen, descomenta:
+  <meta property="og:image" content="https://TU-DOMINIO/og.jpg" />
+  -->
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bonificaciones de Hipoteca | Calculadora y guía" />
-  <meta name="twitter:description" content="¿Compensa la bonificación? Calcula ahorro TIN vs coste del seguro y decide con números." />
-  <meta name="twitter:image" content="https://TU-DOMINIO.com/og-image.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bonificaciones de Hipoteca" />
+  <meta name="twitter:description" content="Calcula si te compensan las bonificaciones de tu hipoteca: tipo vs coste de seguros." />
 
-  <!-- Icons -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Preconnect for faster iframe load -->
+  <link rel="preconnect" href="https://calculadorahipotecariacompleta.streamlit.app" crossorigin>
 
-  <link rel="preload" href="/styles.css" as="style">
-  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root{
+      --bg: #F7FAFF;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #5B6472;
+      --line: #E6ECF5;
+      --accent: #3B82F6;       /* azul claro */
+      --accent-2: #60A5FA;     /* azul más suave */
+      --shadow: 0 10px 30px rgba(17,24,39,.06);
+      --radius: 18px;
+    }
 
-  <!-- Schema.org JSON-LD: WebSite + Person + WebPage + Breadcrumb + FAQ -->
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, #EAF3FF 0%, transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, #EAF9FF 0%, transparent 55%),
+                  var(--bg);
+      line-height: 1.55;
+    }
+
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      padding: 14px 12px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(247,250,255,.72);
+      border: 1px solid rgba(230,236,245,.9);
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(17,24,39,.04);
+      z-index: 20;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .logo{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #93C5FD);
+      box-shadow: 0 10px 20px rgba(59,130,246,.18);
+    }
+    nav{ display:flex; gap: 14px; align-items:center; }
+    nav a{
+      color: var(--muted);
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+    nav a:hover{ background: rgba(59,130,246,.08); text-decoration:none; color: var(--text); }
+
+    .cta{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid rgba(59,130,246,.25);
+      background: rgba(59,130,246,.10);
+      color: #1F4FD6;
+      transition: transform .08s ease, background .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      background: rgba(59,130,246,.14);
+      transform: translateY(-1px);
+      text-decoration:none;
+    }
+
+    .hero{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-left{
+      padding: 28px 24px;
+    }
+    h1{
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.08;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.03em;
+    }
+    .sub{
+      margin: 0 0 16px 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .bullets{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bullets li{ margin: 6px 0; }
+
+    .hero-right{
+      padding: 20px 18px;
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #F8FBFF;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .pill strong{ color: var(--text); }
+
+    .section{
+      margin-top: 18px;
+      padding: 22px 20px;
+    }
+
+    .section h2{
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .section p{
+      margin: 0 0 14px 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini{
+      padding: 14px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #FBFDFF;
+    }
+    .mini .t{
+      font-weight: 900;
+      margin: 0 0 4px 0;
+    }
+    .mini .d{
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .98rem;
+    }
+
+    .embed{
+      padding: 0;
+      overflow: hidden;
+    }
+    .embed-top{
+      padding: 18px 20px 0;
+    }
+    .note{
+      margin: 10px 0 0 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    .alert{
+      margin: 12px 0 0 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(59,130,246,.25);
+      background: rgba(59,130,246,.08);
+      color: #2448B6;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    iframe{
+      width: 100%;
+      height: min(980px, 80vh);
+      border: 0;
+      display:block;
+      background: #fff;
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 18px 20px;
+      display:flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .foot-strong{ color: var(--text); font-weight: 900; }
+
+    .small{
+      font-size: .92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 880px){
+      .hero{ grid-template-columns: 1fr; }
+      header{ border-radius: 18px; }
+      .grid3{ grid-template-columns: 1fr; }
+      iframe{ height: 78vh; }
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://TU-DOMINIO.com/#website",
-        "url": "https://TU-DOMINIO.com/",
-        "name": "Bonificaciones de Hipoteca",
-        "description": "Calculadora y guía para evaluar si las bonificaciones de la hipoteca merecen la pena.",
-        "inLanguage": "es-ES",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://TU-DOMINIO.com/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://TU-DOMINIO.com/#person",
-        "name": "Alejandro Gordo",
-        "email": "mailto:alejandro.gordo@nnespana.com",
-        "jobTitle": "Asesor financiero",
-        "url": "https://TU-DOMINIO.com/"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://TU-DOMINIO.com/#webpage",
-        "url": "https://TU-DOMINIO.com/",
-        "name": "Bonificaciones de Hipoteca | ¿Merecen la pena? Calculadora y guía",
-        "isPartOf": { "@id": "https://TU-DOMINIO.com/#website" },
-        "about": { "@id": "https://TU-DOMINIO.com/#person" },
-        "inLanguage": "es-ES",
-        "description": "Guía y calculadora para comparar ahorro por bonificación (TIN) vs coste real de seguros vinculados a hipoteca."
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://TU-DOMINIO.com/#breadcrumbs",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://TU-DOMINIO.com/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://TU-DOMINIO.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué es una bonificación de hipoteca?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Es un descuento en el tipo de interés (TIN) a cambio de contratar productos vinculados (por ejemplo, seguro de vida, hogar, nómina, tarjetas)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo sé si merece la pena bonificar?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Comparando el ahorro real en cuota por la bajada del TIN con el coste total de los productos vinculados (especialmente seguros que pueden subir con el tiempo)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Por qué el seguro de vida es clave en la comparación?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Porque el precio puede variar con la edad y condiciones. A veces el ahorro del TIN no compensa el sobrecoste del seguro si lo contratas a través del banco."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "La calculadora no carga, ¿qué hago?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Puede estar en reposo por inactividad (modo 'sleep') o tu navegador puede bloquear el embebido. Pulsa 'Abrir calculadora' para verla en una pestaña nueva."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebSite",
+    "name": "Bonificaciones de Hipoteca",
+    "url": "",
+    "description": "Calculadora para valorar si compensan las bonificaciones de hipoteca comparando ahorro de tipo vs coste de seguros.",
+    "inLanguage": "es-ES"
   }
   </script>
 </head>
 
 <body>
-  <header class="top">
-    <div class="container">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">BH</div>
-        <div>
-          <p class="site">Bonificaciones de Hipoteca</p>
-          <p class="tagline">Calculadora + guía para decidir con números, sin líos</p>
-        </div>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="Bonificaciones de Hipoteca">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Bonificaciones de Hipoteca</span>
       </div>
-
-      <nav class="nav">
+      <nav aria-label="Navegación">
         <a href="#calculadora">Calculadora</a>
-        <a href="#guia">Guía</a>
-        <a href="#faq">FAQ</a>
-        <a class="cta" href="#contacto">Contacto</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-    </div>
-  </header>
+      <div class="cta">
+        <a class="btn" href="#calculadora">Ir a la calculadora →</a>
+      </div>
+    </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>¿Merecen la pena las bonificaciones de tu hipoteca?</h1>
-          <p class="lead">
-            Calcula en 1 minuto si el <strong>ahorro del TIN</strong> compensa el <strong>coste real</strong> de los productos vinculados
-            (especialmente <strong>seguro de vida</strong> y <strong>seguro de hogar</strong>).
+    <main>
+      <section class="hero">
+        <div class="card hero-left">
+          <h1>¿Compensa bonificar tu hipoteca?</h1>
+          <p class="sub">
+            Una bonificación baja el tipo… pero el coste del seguro puede comerse ese ahorro.
+            Aquí lo ves con números, rápido y claro.
           </p>
-
-          <div class="chips" aria-label="Puntos clave">
-            <span>✅ Comparación ahorro vs coste</span>
-            <span>✅ Enfoque claro y práctico</span>
-            <span>✅ Calculadora online embebida</span>
-          </div>
-
-          <div class="actions">
-            <a class="btn primary" href="#calculadora">Usar calculadora</a>
-            <a class="btn" href="#guia">Ver guía rápida</a>
-          </div>
-
-          <p class="fineprint">
-            Aviso: esta web ofrece información orientativa. Para un análisis personalizado, contacta con nuestro equipo.
-          </p>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">Lo que suele fallar en la “bonificación”</h2>
-          <ul class="list">
-            <li>El seguro puede subir con la edad (y la bonificación sigue “fija”).</li>
-            <li>La diferencia de precio banco vs aseguradora puede comerse el ahorro del TIN.</li>
-            <li>Se compara “cuota” sin sumar el coste anual real del seguro.</li>
+          <ul class="bullets">
+            <li>Compara ahorro del TIN vs prima del seguro.</li>
+            <li>Banco vs aseguradora (misma lógica, distinto precio).</li>
+            <li>Resultado en €/mes y €/año para decidir sin dudas.</li>
           </ul>
-          <div class="mini">
-            <p><strong>Objetivo:</strong> ayudarte a decidir con números.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="calculadora" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Calculadora de bonificaciones</h2>
-          <p>Introduce tus datos y compara escenarios.</p>
         </div>
 
-        <div class="notice">
-          <strong>Nota rápida:</strong> la calculadora puede estar “dormida” por falta de uso.
-          Si tarda o no carga, espera unos segundos o ábrela en una pestaña nueva: se despierta sin problema.
+        <aside class="card hero-right" aria-label="Resumen">
+          <div class="pill">✅ Enfoque <strong>simple</strong> y práctico</div>
+          <div class="pill">🔎 Datos <strong>orientativos</strong> (no sustituyen una oferta)</div>
+          <div class="pill">📩 Soporte: <strong><a href="mailto:alejandro.gordo@nnespana.com">alejandro.gordo@nnespana.com</a></strong></div>
+        </aside>
+      </section>
+
+      <section class="card section embed" id="calculadora">
+        <div class="embed-top">
+          <h2>Calculadora</h2>
+          <p>Usa la pestaña <strong>Bonificaciones</strong> para ver el impacto real del seguro en tu ahorro.</p>
+          <div class="alert">ℹ️ Aviso: si la app aparece “dormida” por falta de uso, se despierta al entrar (puede tardar unos segundos).</div>
         </div>
 
-        <div class="embed-wrap">
-          <div class="embed-actions">
-            <a class="btn primary" href="https://calculadorahipotecariacompleta.streamlit.app/bonificaciones" target="_blank" rel="noopener">
-              Abrir calculadora
-            </a>
-            <span class="muted">Si el embebido no carga, usa el botón.</span>
-          </div>
+        <iframe
+          title="Calculadora de Bonificaciones"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          src="https://calculadorahipotecariacompleta.streamlit.app/bonificaciones?embed=true">
+        </iframe>
+      </section>
 
-          <iframe
-            class="embed"
-            title="Calculadora: Bonificaciones"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            src="https://calculadorahipotecariacompleta.streamlit.app/bonificaciones?embed=true"
-            allow="clipboard-read; clipboard-write"
-          ></iframe>
-
-          <p class="fineprint muted">
-            Si ves un área en blanco, tu navegador o Streamlit puede estar bloqueando iframes por seguridad.
-            En ese caso, usa “Abrir calculadora”.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="guia" class="section alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Guía rápida: cómo decidir si compensa</h2>
-          <p>En 3 pasos, sin tecnicismos.</p>
-        </div>
-
+      <section class="card section" aria-label="Cómo leer el resultado">
+        <h2>Cómo leer el resultado (sin complicarte)</h2>
+        <p>Si el ahorro neto es positivo, suele compensar salir del seguro del banco. Si no, la bonificación puede engañar.</p>
         <div class="grid3">
-          <article class="box">
-            <h3>1) Calcula el ahorro real del TIN</h3>
-            <p>Compara la cuota sin bonificar vs bonificada. Ese es tu “beneficio” mensual/anual.</p>
-          </article>
-          <article class="box">
-            <h3>2) Suma el coste real de los productos</h3>
-            <p>Seguro de vida + hogar + otros. Ten en cuenta que algunos pueden subir con el tiempo.</p>
-          </article>
-          <article class="box">
-            <h3>3) Compara “ahorro neto”</h3>
-            <p>Si el ahorro del TIN no supera el sobrecoste del seguro, quizá no compensa bonificar.</p>
-          </article>
-        </div>
-
-        <div class="callout">
-          <p>
-            <strong>Consejo:</strong> si cambias el seguro fuera del banco, revisa si pierdes parte de la bonificación
-            y calcula igualmente el <strong>ahorro neto</strong>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Preguntas frecuentes</h2>
-          <p>Respuestas claras para dudas típicas.</p>
-        </div>
-
-        <details class="faq">
-          <summary>¿Qué es una bonificación de hipoteca?</summary>
-          <p>Es una reducción del TIN por contratar productos vinculados (vida, hogar, nómina, tarjetas, etc.).</p>
-        </details>
-
-        <details class="faq">
-          <summary>¿Qué debo comparar para saber si compensa?</summary>
-          <p>El ahorro real de cuota por el TIN bonificado vs el coste anual total de los productos vinculados.</p>
-        </details>
-
-        <details class="faq">
-          <summary>¿Por qué el seguro de vida suele ser lo más importante?</summary>
-          <p>Porque puede subir con la edad y condiciones. Si el precio se dispara, puede anular el ahorro del TIN.</p>
-        </details>
-
-        <details class="faq">
-          <summary>La calculadora no carga, ¿qué hago?</summary>
-          <p>Puede estar en reposo por inactividad o el embebido bloqueado. Pulsa “Abrir calculadora”.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="contacto" class="section alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Contacto</h2>
-          <p>Asesoramiento gratuito y sin compromiso.</p>
-        </div>
-
-        <div class="contact-card">
-          <p>
-            Somos asesores financieros y hemos desarrollado esta herramienta para ayudar a conseguir
-            <strong>la mejor hipoteca</strong> en las mejores condiciones, analizando al máximo los detalles.
-          </p>
-          <p>
-            Si necesitas asesoramiento financiero, no dudes en contactar con nuestro equipo.
-            <strong>Asesoramiento totalmente gratuito y sin compromiso</strong>.
-            Podemos ayudarte a entender, amortizar, conseguir la mejor hipoteca (incluso hasta el 100%, según perfil y entidad)
-            o mejorar tus seguros.
-          </p>
-          <p>
-            También estamos abiertos a sugerencias o colaboraciones.
-          </p>
-
-          <div class="contact">
-            <a class="btn primary" href="mailto:alejandro.gordo@nnespana.com">alejandro.gordo@nnespana.com</a>
-            <span class="muted">Respuesta lo antes posible.</span>
+          <div class="mini">
+            <p class="t">1) Ahorro por bonificación</p>
+            <p class="d">Lo que bajas la cuota por reducir el TIN.</p>
           </div>
-
-          <p class="fineprint muted">
-            Aviso: la información de esta web es orientativa y no constituye recomendación financiera personalizada.
-          </p>
+          <div class="mini">
+            <p class="t">2) Diferencia de prima</p>
+            <p class="d">Cuánto pagas de más/menos por el seguro.</p>
+          </div>
+          <div class="mini">
+            <p class="t">3) Ahorro neto</p>
+            <p class="d">El dato clave: ahorro real tras comparar ambos.</p>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="y"></span> Bonificaciones de Hipoteca</p>
-      <p class="muted">Hecho para cargar rápido, ser claro y posicionar en búsquedas relevantes.</p>
-    </div>
-  </footer>
+      <section class="card section" id="contacto" aria-label="Contacto">
+        <h2>Contacto</h2>
+        <p class="small">
+          Somos asesores financieros. Hemos desarrollado esta herramienta para ayudar a conseguir la mejor hipoteca en las mejores condiciones,
+          analizando el detalle de bonificaciones y seguros.
+        </p>
+        <p class="small">
+          Si necesitas asesoramiento financiero, no dudes en contactar con nuestro equipo: <strong>gratuito</strong> y sin compromiso.
+          También podemos ayudarte a entender amortizaciones, opciones de financiación (incluida hasta el 100% según perfil) y a mejorar tus seguros.
+          Para sugerencias o colaboraciones, escríbenos.
+        </p>
+        <p class="small">
+          Email: <strong><a href="mailto:alejandro.gordo@nnespana.com">alejandro.gordo@nnespana.com</a></strong>
+        </p>
+      </section>
+    </main>
+
+    <footer class="card">
+      <div>
+        <span class="foot-strong">Bonificaciones de Hipoteca</span>
+        <span class="small"> · Herramienta orientativa para tomar mejores decisiones.</span>
+      </div>
+      <div class="small">© <span id="y"></span> · Contacto: <a href="mailto:alejandro.gordo@nnespana.com">alejandro.gordo@nnespana.com</a></div>
+    </footer>
+  </div>
 
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
